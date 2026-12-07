@@ -40,9 +40,12 @@ pub fn updates_available() {
         "System updates are available to install",
         "Click here to view available updates",
         || {
-            // TODO: open the updates page
             tokio::spawn(async move {
-                _ = tokio::process::Command::new("cosmic-store").status().await;
+                _ = tokio::process::Command::new("cosmic-store")
+                    .arg("--nav-page")
+                    .arg("updates")
+                    .status()
+                    .await;
             });
         },
     );
